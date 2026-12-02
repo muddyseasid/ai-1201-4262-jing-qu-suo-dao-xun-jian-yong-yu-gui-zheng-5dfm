@@ -15,7 +15,7 @@
 |---|---|---|
 | `lift_segments` | 组合词条按业务域和有效期解析，再沿别名展开。 | `form`, `expansions`, `scope`, `priority` |
 | `fault_thesaurus` | 维护倒排索引，并把业务域的独立召回与词语召回做秩融合。 | `label`, `group`, `field`, `keywords`, `location_code`, `quality`, `symptoms`, `segments`, `family`, `issued_at`, `deviations`, `track_length`, `grade_angle`, `last_overhaul`, `wear_width`, `fault_depth`, `pulse_range`, `evidence_count`, `segment_height`, `support_skew`, `access_hours`, `load_share`, `reissue_age`, `annex_count`, `inspection_coverage`, `revisit_horizon`, `response_days`, `position_error`, `bearing_diam`, `motion_markers` |
-| `inspection_cards` | 按否定词作用域排除相反的故障标签 | `negative`, `aliases`, `lookahead` |
+| `inspection_cards` | 按否定词作用域排除相反的故障标签；否定只作用于被点名故障，在句中标点或转折词处收口，召回前剥离被否词且不改变幸存卡片位次 | `negative`, `aliases`, `lookahead` |
 | `negation_scope` | 限定巡检卡适用的承载索或托索区段 | `offers`, `requires`, `unknown` |
 | `maintenance_zone` | 只保留已签发且年款最新的巡检卡 | `field`, `ceiling`, `tenure` |
 | `edition_control` | 按症状位置与故障检查项的覆盖关系评分 | `tags`, `minimum`, `boost` |

@@ -1,42 +1,46 @@
-import re
-
 from ..schema import phrase, strings
 from ..schema import number
-from .contracts import applicable
+from .contracts import FaultScope, applicable
+from .scope import detect_negations
 
 
 def scoped_negations(query, markers, labels, distance):
-    normalized = phrase(query)
-    atoms = re.findall(r'[^\W_]+|[，,。;；:：!?！？]', normalized)
-    position = None
-    negatives = set()
-    for offset, atom in enumerate(atoms):
-        if atom in '，,。;；:：!?！？':
-            position = None
-        elif atom in markers:
-            position = offset
-        elif position is not None and offset - position <= distance and atom in labels:
-            negatives.add(atom)
-        elif any(atom == prefix + label for prefix in markers for label in labels):
-            negatives.update(label for label in labels if any(atom == prefix + label for prefix in markers))
+    negatives, _ = detect_negations(query, markers, labels, distance)
     return negatives
 
 
-def evaluate_negations(frame, policies):
-    settings = applicable(frame, policies)
+def _as_scopes(policies):
+    """台账快照是原始 dict，卡片裁决阶段拿到的已是 FaultScope，统一归一化。"""
+    return tuple(row if isinstance(row, FaultScope) else FaultScope.parse(row) for row in policies)
+
+
+def negation_view(frame, policies):
+    """按当前生效策略计算一次否定作用域，召回与卡片裁决共用同一结论。
+
+    返回 (否定标记配置, 被否定故障词集合)；无生效策略时返回 None，
+    调用方据此跳过否定处理。
+    """
+    settings = applicable(frame, _as_scopes(policies))
     if not settings:
-        return
-    active_rule = settings[0]
-    marks = active_rule.values
+        return None
+    marks = settings[0].values
+    query = phrase(frame.demand.query)
+    negatives, _ = detect_negations(query, marks['negative'], marks['aliases'], marks['lookahead'])
     declarations = strings(frame.demand.inspection_facts.get('negated', []), 'negated')
-    rejections = scoped_negations(frame.demand.query, marks['negative'], marks['aliases'], marks['lookahead'])
-    rejections.update(phrase(value) for value in declarations)
+    negatives.update(declarations)
+    return marks, negatives
+
+
+def evaluate_negations(frame, policies):
+    view = negation_view(frame, policies)
+    if view is None:
+        return
+    _, rejections = view
+    # 否定只做剔除：被点名故障词命中卡片症状即淘汰，幸存者不因此增减分，
+    # 保证被否词不改变入选位次。实际用于召回的词元由故障词典阶段写入 recall_terms。
     for reference, option in list(frame.candidate_cards.items()):
-        unwanted = set(option.inspection_facts.get('symptoms', ())) & rejections
-        if unwanted:
+        if set(option.inspection_facts.get('symptoms', ())) & rejections:
             frame.reject(reference, 'negated_fault')
-        else:
-            frame.candidate_cards[reference] = option.vote('fault_alignment', active_rule.weight if rejections else 0.)
     frame.inspection_trace['negated'] = sorted(rejections)
 
 

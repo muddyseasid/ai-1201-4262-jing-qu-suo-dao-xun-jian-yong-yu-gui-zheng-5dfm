@@ -116,6 +116,8 @@ class LiftDesk:
             source = self.journal.read_profiles(db, revision)
             frame = FaultReview(demand, prior_findings=self.journal.remembered(db, demand),
                           withdrawn=self.journal.withdrawal_refs(db))
+            # 否定策略在召回前就位：被否故障词先剥离出检索词元，卡片裁决再复用同一作用域。
+            frame.internal['negation_policies'] = source.get(inspection_cards.STAGE, (0, '', ()))[2]
 
             for module in ORDER:
                 profile, digest, rows = source.get(module.STAGE, (0, '', []))

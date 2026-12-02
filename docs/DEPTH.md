@@ -23,4 +23,6 @@
 | TRAP-53 | 同条业务记录重放时其他写请求不会改写结果；重排在预期版本中确定。 | `src/liftlex/desk.py` | `tests/test_release_lifecycle.py::TestReleaseLifecycle::test_request_does_not_inherit_previous_candidates` |
 | TRAP-26 | 两个调用方不能用同一旧版本各自推进发布。 | `src/liftlex/desk.py` | `tests/test_release_lifecycle.py::TestReleaseLifecycle::test_stale_revision_does_not_publish` |
 | TRAP-14 | 同一批内重复业务键被一并隔离。 | `src/liftlex/lift_segments/service.py` | `tests/test_lift_segments.py::TestBusinessRules::test_reject_duplicate_references` |
-| TRAP-45 | 归一后的否定词保持在原有句组范围。 | `src/liftlex/inspection_cards/decisions.py` | `tests/test_inspection_cards.py::TestBusinessRules::test_clause_boundaries` |
+| TRAP-45 | 归一后的否定词保持在原有句组范围；无标点的转折词同样切断作用域。 | `src/liftlex/inspection_cards/scope.py` | `tests/test_inspection_cards.py::TestBusinessRules::test_clause_boundaries` `tests/test_negation_scope_text.py` |
+| TRAP-46 | 被否故障词在召回前从检索词元剥离，不进入倒排匹配与秩融合，幸存卡片位次不随否定改变。 | `src/liftlex/fault_thesaurus/service.py` `src/liftlex/inspection_cards/scope.py` | `tests/test_fault_thesaurus.py::TestBusinessRules::test_negated_term_is_stripped_before_recall` `tests/test_release_lifecycle.py::TestReleaseLifecycle::test_negated_fault_neutralizes_recall_and_rank` |
+| TRAP-47 | 否定是纯过滤器：命中被否症状的卡片淘汰，幸存者不获得否定相关加减分。 | `src/liftlex/inspection_cards/decisions.py` | `tests/test_inspection_cards.py::TestBusinessRules::test_negation_is_a_pure_filter_with_no_rank_vote` |

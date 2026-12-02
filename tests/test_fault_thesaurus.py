@@ -2,7 +2,9 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
-from liftlex.schema import InspectionQuery, InspectionCard, FaultReview
+from dataclasses import replace
+
+from liftlex.schema import InspectionQuery, InspectionCard, FaultReview, terms
 from liftlex.fault_thesaurus import service
 from liftlex.fault_thesaurus import retrieval as engine
 
@@ -68,3 +70,44 @@ class TestBusinessRules(TestCase):
         pairs = list(service.index_rows(ROWS))
         self.assertEqual(len(set(pairs)), len(pairs))
         self.assertGreater(len(pairs), len(ROWS))
+
+    def test_negated_term_is_stripped_before_recall(self):
+        # 被否故障词不进入倒排匹配：同一条真实故障，带不带否定从句，
+        # 幸存卡片的召回得分与入选位次保持一致；否定只在卡片裁决阶段剔除相反标签。
+        policy = DATA['seed']['operations']['inspection_cards']
+        spoken = incoming()
+        spoken.internal['negation_policies'] = policy
+        spoken.inspection_trace['rewritten'] = spoken.demand.query
+        service.evaluate(spoken, ROWS)
+        self.assertNotIn('振动', spoken.fault_terms)
+        self.assertNotIn('无振动', spoken.fault_terms)
+        self.assertIn('磨耗', spoken.fault_terms)
+        self.assertEqual(spoken.internal['negation_rejections'], {'振动'})
+        # 被否词不再作为命中证据：振动专项卡即便被召回，matched 里也没有否定词。
+        for card in spoken.candidate_cards.values():
+            self.assertNotIn('无振动', card.inspection_facts.get('matched', []))
+            self.assertNotIn('振动', card.inspection_facts.get('matched', []))
+
+        plain = incoming()
+        plain.demand = replace(plain.demand, query='上站 托索 磨耗')
+        plain.fault_terms = terms(plain.demand.query)
+        plain.internal['negation_policies'] = policy
+        plain.inspection_trace['rewritten'] = plain.demand.query
+        service.evaluate(plain, ROWS)
+        # 同一张卡在两种口述下的召回得分一致，否定从句没有改变位次。
+        for ref, card in spoken.candidate_cards.items():
+            if ref in plain.candidate_cards:
+                self.assertEqual(card.score, plain.candidate_cards[ref].score)
+
+    def test_recall_keeps_real_fault_behind_transition(self):
+        # 转折后的真实故障词必须留在召回里，不能被前置否定剥离。
+        from liftlex.inspection_cards.scope import filter_recall_terms
+        fused = ('无振动但是磨耗明显',)
+        kept = filter_recall_terms(fused, '无振动但是磨耗明显',
+                                   ('无', '未见', 'without', 'no'), ('振动', 'vibration'), 2)
+        self.assertNotIn('无振动但是磨耗明显', kept)
+        self.assertEqual(kept, ())  # 整段是口述词元，覆盖否定片段即整体摘除
+        # 转折词独立成词时，转折后的真实故障词原样保留。
+        parted = filter_recall_terms(('无振动', '磨耗明显'), '无振动，但是磨耗明显',
+                                     ('无', '未见', 'without', 'no'), ('振动', 'vibration'), 2)
+        self.assertEqual(parted, ('磨耗明显',))

@@ -105,3 +105,28 @@ class TestReleaseLifecycle(TestCase):
             self.assertSetEqual(actual, set(index_rows(active[2])))
             self.assertGreater(db.execute('SELECT count(*) FROM postings WHERE stage=? AND profile=?',
                                           ('fault_thesaurus', first['revision'])).fetchone()[0], 0)
+
+    def test_negated_fault_neutralizes_recall_and_rank(self):
+        # 被否故障词不进召回、不改位次：同一真实故障带不带否定从句，交付卡片与得分一致。
+        self.engine.publish(self.sample['seed'])
+        spoken = self.engine.lookup(self.sample['demand'])
+        plain_request = dict(self.sample['demand'], query='上站 托索 磨耗')
+        plain = self.engine.lookup(plain_request)
+        self.assertEqual(spoken['context']['negated'], ['振动'])
+        self.assertNotIn('无振动', spoken['context']['recall_terms'])
+        self.assertEqual(
+            [(card['check_card'], card['score']) for card in spoken['result']],
+            [(card['check_card'], card['score']) for card in plain['result']],
+        )
+        for card in spoken['result']:
+            self.assertNotIn('振动', card['symptoms'])
+
+    def test_transition_without_comma_keeps_negation_scope(self):
+        # 没有标点的转折词同样切断否定：否定仍被识别，转折后的真实故障正常交付。
+        self.engine.publish(self.sample['seed'])
+        request = dict(self.sample['demand'], query='无振动但是托索磨耗明显')
+        outcome = self.engine.lookup(request)
+        self.assertEqual(outcome['context']['negated'], ['振动'])
+        self.assertTrue(outcome['result'])
+        for card in outcome['result']:
+            self.assertNotIn('振动', card['symptoms'])

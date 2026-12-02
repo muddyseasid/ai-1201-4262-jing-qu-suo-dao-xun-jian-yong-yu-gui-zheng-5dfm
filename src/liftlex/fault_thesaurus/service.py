@@ -2,6 +2,8 @@ from collections import Counter
 import json
 
 from ..schema import ContractError, encode, key
+from ..inspection_cards.decisions import negation_view
+from ..inspection_cards.scope import filter_recall_terms
 from .contracts import FaultSheet, verify
 from .retrieval import lexical_candidates
 
@@ -36,8 +38,33 @@ def apply_patch(previous, changes, revision):
 
 def evaluate(frame, source):
     decoded = [FaultSheet.parse(row) for row in source]
+    neutralize_recall(frame)
     lexical_candidates(frame, decoded)
 
+
+def neutralize_recall(frame):
+    """召回前剥离否定片段，被否故障词不得进入倒排匹配与秩融合排位。
+
+    否定策略尚未发布时保持原检索词元，无策略场景行为不变；显式声明的
+    ``negated`` 故障词与查询内否定片段一并摘除，转折后的真实故障词保留，
+    词条别名扩展不受否定作用域影响。
+    """
+    policies = frame.internal.get('negation_policies')
+    if not policies:
+        return
+    view = negation_view(frame, policies)
+    if view is None:
+        return
+    marks, rejections = view
+    original = frame.fault_terms
+    surviving = filter_recall_terms(original, frame.demand.query,
+                                    marks['negative'], marks['aliases'], marks['lookahead'])
+    surviving = tuple(term for term in surviving if term not in rejections)
+    frame.internal['negation_rejections'] = set(rejections)
+    if surviving != original:
+        frame.internal['recall_terms_before_negation'] = original
+        frame.fault_terms = surviving
+        frame.inspection_trace['recall_terms'] = list(surviving)
 
 
 def index_rows(records):
