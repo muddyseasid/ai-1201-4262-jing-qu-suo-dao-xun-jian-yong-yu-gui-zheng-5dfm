@@ -1,0 +1,511 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "lift_segments": [
+        {
+          "ref": "desk-phrase",
+          "form": "上站",
+          "expansions": [
+            "索道巡查"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "磨耗",
+          "expansions": [
+            "running-line"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "fault_thesaurus": [
+        {
+          "ref": "replacement-a",
+          "label": "上站托索轮磨耗巡检卡",
+          "group": "north",
+          "field": "索道巡查 承载索。上站 托索 磨耗，无振动。",
+          "keywords": [
+            "索道巡查",
+            "承载索",
+            "running-line"
+          ],
+          "location_code": "other-span",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "symptoms": [
+            "磨耗",
+            "wear"
+          ],
+          "segments": [
+            "haulage"
+          ],
+          "family": "first-family",
+          "issued_at": 19988,
+          "deviations": [
+            "tower",
+            "bearing"
+          ],
+          "track_length": 180.0,
+          "grade_angle": 22.0,
+          "last_overhaul": 40.0,
+          "wear_width": 7.0,
+          "fault_depth": 2.0,
+          "pulse_range": 16.0,
+          "evidence_count": 2.0,
+          "segment_height": 7.0,
+          "support_skew": 6.0,
+          "access_hours": 3.0,
+          "load_share": 32.0,
+          "reissue_age": 18.0,
+          "annex_count": 1.0,
+          "inspection_coverage": 65.0,
+          "revisit_horizon": 10.0,
+          "response_days": 4.0,
+          "position_error": 16.0,
+          "bearing_diam": 45.0,
+          "motion_markers": 2.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "东跨承载索精检卡",
+          "group": "south",
+          "field": "承载索 running-line。工作登记更新后生效。",
+          "keywords": [
+            "索道巡查",
+            "承载索"
+          ],
+          "location_code": "upper-span",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "symptoms": [
+            "磨耗",
+            "wear"
+          ],
+          "segments": [
+            "haulage"
+          ],
+          "family": "second-family",
+          "issued_at": 19982,
+          "deviations": [
+            "bearing",
+            "wear"
+          ],
+          "track_length": 197.5,
+          "grade_angle": 19.25,
+          "last_overhaul": 34.0,
+          "wear_width": 6.0,
+          "fault_depth": 2.25,
+          "pulse_range": 13.75,
+          "evidence_count": 2.0,
+          "segment_height": 5.75,
+          "support_skew": 5.0,
+          "access_hours": 3.5,
+          "load_share": 29.0,
+          "reissue_age": 14.0,
+          "annex_count": 2.0,
+          "inspection_coverage": 70.5,
+          "revisit_horizon": 11.0,
+          "response_days": 3.0,
+          "position_error": 12.5,
+          "bearing_diam": 41.0,
+          "motion_markers": 2.0
+        },
+        {
+          "ref": "replacement-c",
+          "label": "上站轴承振动专项卡",
+          "group": "north",
+          "field": "索道巡查 承载索。上站 托索 磨耗，无振动。",
+          "keywords": [
+            "索道巡查",
+            "承载索"
+          ],
+          "location_code": "other-span",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "symptoms": [
+            "振动"
+          ],
+          "segments": [
+            "other"
+          ],
+          "family": "first-family",
+          "issued_at": 19968,
+          "deviations": [
+            "tower",
+            "bearing"
+          ],
+          "track_length": 162.5,
+          "grade_angle": 24.75,
+          "last_overhaul": 46.0,
+          "wear_width": 8.0,
+          "fault_depth": 1.75,
+          "pulse_range": 18.25,
+          "evidence_count": 2.0,
+          "segment_height": 8.25,
+          "support_skew": 7.0,
+          "access_hours": 2.5,
+          "load_share": 35.0,
+          "reissue_age": 22.0,
+          "annex_count": 0.0,
+          "inspection_coverage": 59.5,
+          "revisit_horizon": 9.0,
+          "response_days": 5.0,
+          "position_error": 19.5,
+          "bearing_diam": 49.0,
+          "motion_markers": 2.0
+        },
+        {
+          "ref": "replacement-d",
+          "label": "上一签发期托索轮检查",
+          "group": "south",
+          "field": "承载索 running-line。工作登记更新后生效。",
+          "keywords": [
+            "索道巡查",
+            "承载索"
+          ],
+          "location_code": "other-span",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "symptoms": [
+            "磨耗",
+            "wear"
+          ],
+          "segments": [
+            "haulage"
+          ],
+          "family": "second-family",
+          "issued_at": 20062,
+          "deviations": [
+            "unrelated"
+          ],
+          "track_length": 232.5,
+          "grade_angle": 44.0,
+          "last_overhaul": 59.0,
+          "wear_width": 10.0,
+          "fault_depth": 2.75,
+          "pulse_range": 34.0,
+          "evidence_count": 4.0,
+          "segment_height": 17.0,
+          "support_skew": 9.0,
+          "access_hours": 4.5,
+          "load_share": 56.0,
+          "reissue_age": 30.0,
+          "annex_count": 2.0,
+          "inspection_coverage": 81.5,
+          "revisit_horizon": 14.0,
+          "response_days": 6.0,
+          "position_error": 26.5,
+          "bearing_diam": 77.0,
+          "motion_markers": 4.0
+        }
+      ],
+      "inspection_cards": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "negative": [
+            "无",
+            "未见",
+            "without",
+            "no"
+          ],
+          "aliases": [
+            "振动",
+            "vibration"
+          ],
+          "lookahead": 2
+        }
+      ],
+      "negation_scope": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "offers": [
+            "haulage",
+            "support"
+          ],
+          "requires": [
+            "haulage"
+          ],
+          "unknown": false
+        }
+      ],
+      "maintenance_zone": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "field": "issued_at",
+          "ceiling": 20100,
+          "tenure": 2
+        }
+      ],
+      "edition_control": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "tags": [
+            "tower",
+            "bearing",
+            "wear"
+          ],
+          "minimum": 0.2,
+          "boost": 0.5
+        }
+      ],
+      "inspection_digest": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "上站 托索 磨耗，无振动",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "segment": "haulage",
+      "observed": [
+        "tower",
+        "bearing"
+      ],
+      "tower_codes": [
+        "upper-span"
+      ],
+      "inspection_at": 20000,
+      "minimum_run": 180.0,
+      "maximum_wear": 7.0,
+      "max_skew": 6.0
+    }
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "检修区段改词后撤回签发依据存疑的巡检卡",
+    "operations": {
+      "lift_segments": [
+        {
+          "ref": "desk-phrase",
+          "form": "上站",
+          "expansions": [
+            "承载索",
+            "running-line"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "fault_thesaurus": [
+        {
+          "ref": "replacement-b",
+          "label": "东跨承载索精检卡",
+          "group": "south",
+          "field": "承载索 running-line。工作登记更新后生效。",
+          "keywords": [
+            "索道巡查",
+            "承载索"
+          ],
+          "location_code": "upper-span",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "symptoms": [
+            "磨耗",
+            "wear"
+          ],
+          "segments": [
+            "haulage"
+          ],
+          "family": "second-family",
+          "issued_at": 19982,
+          "deviations": [
+            "bearing",
+            "wear"
+          ],
+          "grade_angle": 19.25,
+          "last_overhaul": 34.0,
+          "fault_depth": 2.25,
+          "pulse_range": 13.75,
+          "evidence_count": 2.0,
+          "support_skew": 5.0,
+          "access_hours": 3.5,
+          "load_share": 29.0,
+          "reissue_age": 14.0,
+          "annex_count": 2.0,
+          "inspection_coverage": 70.5,
+          "revisit_horizon": 11.0,
+          "response_days": 3.0,
+          "position_error": 12.5,
+          "bearing_diam": 41.0,
+          "motion_markers": 2.0,
+          "service_worksheet": {
+            "checklist_ref": "LFT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "LFT:track-length": {
+                "unit": "cm",
+                "quantity": 19750.0
+              },
+              "LFT:wear-width": {
+                "unit": "cm",
+                "quantity": 0.6
+              },
+              "LFT:segment-height": {
+                "unit": "cm",
+                "quantity": 575.0
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "东跨承载索精检卡",
+          "group": "south",
+          "field": "承载索 running-line。工作登记更新后生效。",
+          "keywords": [
+            "索道巡查",
+            "承载索"
+          ],
+          "location_code": "upper-span",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "symptoms": [
+            "磨耗",
+            "wear"
+          ],
+          "segments": [
+            "haulage"
+          ],
+          "family": "second-family",
+          "issued_at": 19982,
+          "deviations": [
+            "bearing",
+            "wear"
+          ],
+          "grade_angle": 19.25,
+          "last_overhaul": 34.0,
+          "fault_depth": 2.25,
+          "pulse_range": 13.75,
+          "evidence_count": 2.0,
+          "support_skew": 5.0,
+          "access_hours": 3.5,
+          "load_share": 29.0,
+          "reissue_age": 14.0,
+          "annex_count": 2.0,
+          "inspection_coverage": 70.5,
+          "revisit_horizon": 11.0,
+          "response_days": 3.0,
+          "position_error": 12.5,
+          "bearing_diam": 41.0,
+          "motion_markers": 2.0,
+          "service_worksheet": {
+            "checklist_ref": "LFT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "LFT:track-length": {
+                "unit": "unknown-scale-LFT",
+                "quantity": 1
+              },
+              "LFT:wear-width": {
+                "unit": "cm",
+                "quantity": 0.6
+              },
+              "LFT:segment-height": {
+                "unit": "cm",
+                "quantity": 575.0
+              }
+            }
+          }
+        }
+      ],
+      "inspection_digest": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    },
+    "withdrawals": {
+      "replacement-a": true
+    }
+  },
+  "degraded": {
+    "query": "上站 托索 磨耗，无振动",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "segment": "haulage",
+      "observed": [
+        "tower",
+        "bearing"
+      ],
+      "tower_codes": [
+        "upper-span"
+      ],
+      "inspection_at": 20000,
+      "minimum_run": 180.0,
+      "maximum_wear": 7.0,
+      "max_skew": 6.0
+    }
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "上站 托索 磨耗，无振动",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "segment": "haulage",
+      "observed": [
+        "tower",
+        "bearing"
+      ],
+      "tower_codes": [
+        "upper-span"
+      ],
+      "inspection_at": 20000,
+      "minimum_run": 180.0,
+      "maximum_wear": 7.0,
+      "max_skew": 6.0
+    }
+  }
+}

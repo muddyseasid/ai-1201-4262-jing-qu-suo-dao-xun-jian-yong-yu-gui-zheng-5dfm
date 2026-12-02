@@ -1,0 +1,21 @@
+{
+  "query": "上站 托索 磨耗，无振动",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "segment": "haulage",
+    "observed": [
+      "tower",
+      "bearing"
+    ],
+    "tower_codes": [
+      "upper-span"
+    ],
+    "inspection_at": 20000,
+    "minimum_run": 180.0,
+    "maximum_wear": 7.0,
+    "max_skew": 6.0
+  }
+}
